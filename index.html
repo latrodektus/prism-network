@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Prism Network - One Dataset. Fourteen Disciplines.</title>
+    <meta name="description" content="A first-of-its-kind collaborative research initiative using a digital game to explore fundamental questions in behavioural and evolutionary science.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+
+        /* ── Variables ──────────────────────────────────────────── */
+        :root {
+            --coral:    #F94F53;
+            --teal:     #75c7b9;
+            --bg:       #090d18;
+            --surface:  #0f1623;
+            --surface2: #141d2e;
+            --border:   #1e2d40;
+            --text:     #e8edf5;
+            --text-muted: #7a8ea8;
+            --text-dim:   #3f5268;
+            --font-display: 'Syne', sans-serif;
+            --font-body:    'Inter', sans-serif;
+            --radius:    12px;
+            --radius-lg: 20px;
+        }
+
+        /* ── Reset ──────────────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; text-decoration: none; }
+
+        /* ── Nav ────────────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 3rem;
+            background: rgba(9, 13, 24, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            transition: background 0.3s;
+        }
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .nav-logo .accent { color: var(--coral); }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: var(--coral) !important;
+            color: white !important;
+            padding: 0.45rem 1.1rem;
+            border-radius: 6px;
+            transition: opacity 0.2s !important;
+        }
+        .nav-cta:hover { opacity: 0.85 !important; }
+
+        /* ── Hero ───────────────────────────────────────────────── */
+        #hero {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-canvas-wrap {
+            position: relative;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        #prism-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-top-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 2rem;
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.75rem;
+            padding: 0.4rem 1.1rem;
+            border: 1px solid rgba(117, 199, 185, 0.28);
+            border-radius: 100px;
+            background: rgba(117, 199, 185, 0.05);
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3.2rem, 9vw, 7rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+        }
+        .hero-title .accent { color: var(--coral); }
+        /* ── Hero below-fold text ───────────────────────────────── */
+        .hero-below {
+            background: var(--bg);
+            text-align: center;
+            padding: 2.5rem 2rem 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-tagline {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+        }
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 2.75rem;
+            line-height: 1.8;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--coral);
+            color: white;
+            padding: 0.9rem 2.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 50px rgba(249, 79, 83, 0.28);
+        }
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 60px rgba(249, 79, 83, 0.42);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-dim);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            animation: scroll-bounce 2.5s infinite;
+            z-index: 3;
+        }
+        .hero-scroll::after {
+            content: '';
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, var(--text-dim), transparent);
+        }
+        @keyframes scroll-bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%       { transform: translateX(-50%) translateY(7px); }
+        }
+
+        /* ── Section base ───────────────────────────────────────── */
+        section { padding: 7rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.1rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.5rem;
+        }
+        .section-body {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.82;
+            max-width: 680px;
+        }
+
+        /* ── Big Idea ───────────────────────────────────────────── */
+        #big-idea {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .big-idea-header { margin-bottom: 2.5rem; }
+        #big-idea .section-title { margin-bottom: 0.45rem; }
+        .method-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .method-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .method-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-4px);
+        }
+        .method-card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+        .method-card-title {
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+        .method-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .big-idea-body p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 1.25rem;
+            max-width: 820px;
+        }
+        .big-idea-body p:last-child { margin-bottom: 0; }
+        .big-idea-body p strong { color: var(--text); font-weight: 600; }
+
+        /* ── Game ───────────────────────────────────────────────── */
+        #game { background: var(--bg); }
+        .game-header { margin-bottom: 4rem; }
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .game-text p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 1.25rem;
+        }
+        .game-text p:last-child { margin-bottom: 0; }
+        .game-text p strong { color: var(--text); }
+        .game-mechanics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .mechanic-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .mechanic-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-4px);
+        }
+        .mechanic-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .mechanic-title {
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 0.35rem;
+            color: var(--text);
+        }
+        .mechanic-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* ── Dataset ────────────────────────────────────────────── */
+        #dataset {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .dataset-header { margin-bottom: 4rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s;
+        }
+        .stat-card:hover { border-color: rgba(117, 199, 185, 0.35); }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--coral), var(--teal));
+        }
+        .stat-number {
+            font-family: 'Space Grotesk', var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+        .dataset-note {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem 2rem;
+            font-size: 0.97rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .dataset-note strong { color: var(--text); }
+
+        /* ── Opportunity ────────────────────────────────────────── */
+        #opportunity { background: var(--bg); }
+        .opp-header { margin-bottom: 4rem; }
+        .opp-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .opp-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: border-color 0.25s;
+        }
+        .opp-card:hover { border-color: rgba(117, 199, 185, 0.35); }
+        .opp-card-num {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--border);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+        .opp-card-title {
+            font-weight: 700;
+            font-size: 0.97rem;
+            color: var(--teal);
+            margin-bottom: 0.75rem;
+        }
+        .opp-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+        }
+        .opp-closing {
+            background: linear-gradient(135deg, rgba(249,79,83,0.07), rgba(117,199,185,0.07));
+            border: 1px solid rgba(117,199,185,0.18);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.82;
+        }
+        .opp-closing em { color: var(--text); font-style: normal; font-weight: 500; }
+
+        /* ── Fields ─────────────────────────────────────────────── */
+        #fields {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .fields-header { margin-bottom: 4rem; }
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 1rem;
+        }
+        .field-tile {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            transition: border-color 0.25s, transform 0.25s, background 0.25s;
+        }
+        .field-tile:hover {
+            border-color: var(--coral);
+            transform: translateY(-3px);
+            background: var(--surface2);
+        }
+        .field-num {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--border);
+            line-height: 1;
+            min-width: 2.8rem;
+            flex-shrink: 0;
+            transition: color 0.25s;
+            padding-top: 1px;
+        }
+        .field-tile:hover .field-num { color: var(--coral); }
+        .field-name {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.45;
+        }
+
+        /* ── Team ───────────────────────────────────────────────── */
+        #team { background: var(--bg); }
+        .team-header { margin-bottom: 4rem; }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .team-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            transition: border-color 0.25s;
+        }
+        .team-card:hover { border-color: rgba(117,199,185,0.3); }
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--border);
+            display: block;
+        }
+        .team-card:hover .team-avatar { border-color: var(--teal); }
+        .team-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .team-role {
+            font-size: 0.75rem;
+            color: var(--teal);
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        .team-institution {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+        .team-bio {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+        }
+
+        /* ── FAQ ────────────────────────────────────────────────── */
+        #faq {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .faq-header { margin-bottom: 4rem; }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+        .faq-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem 2rem;
+            transition: border-color 0.25s;
+        }
+        .faq-item:hover { border-color: rgba(117,199,185,0.3); }
+        .faq-item.faq-wide {
+            grid-column: 1 / -1;
+        }
+        .faq-q {
+            font-weight: 700;
+            font-size: 0.97rem;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .faq-q::before {
+            content: 'Q';
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--coral);
+            background: rgba(249,79,83,0.1);
+            border-radius: 4px;
+            padding: 0.15rem 0.45rem;
+            min-width: 1.5rem;
+            text-align: center;
+            margin-top: 1px;
+        }
+        .faq-a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            padding-left: 2.25rem;
+        }
+        .faq-a strong { color: var(--text); }
+
+        /* ── Get Involved ───────────────────────────────────────── */
+        #get-involved {
+            background: var(--bg);
+            text-align: center;
+        }
+        .cta-wrap { max-width: 680px; margin: 0 auto; }
+        .cta-body {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.82;
+            margin-bottom: 2.75rem;
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--coral);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 50px rgba(249,79,83,0.22);
+            margin-bottom: 1.75rem;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 60px rgba(249,79,83,0.4);
+        }
+        .cta-note {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* ── Footer ─────────────────────────────────────────────── */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2.25rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-brand {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+        .footer-brand .accent { color: var(--coral); }
+        .footer-text { font-size: 0.78rem; color: var(--text-dim); }
+        .footer-collab { font-size: 0.78rem; color: var(--text-dim); }
+        .footer-collab a { color: var(--teal); transition: color 0.2s; }
+        .footer-collab a:hover { color: var(--text); }
+
+        /* ── Fade-in ─────────────────────────────────────────────── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+
+        /* ── Responsive ─────────────────────────────────────────── */
+        /* ── Responsive ─────────────────────────────────────────── */
+        @media (max-width: 900px) {
+            .game-grid,
+            .opp-cards,
+            .team-grid,
+            .faq-grid { grid-template-columns: 1fr; }
+            .faq-item.faq-wide { grid-column: 1; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            section { padding: 5rem 1.5rem; }
+            footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .game-mechanics { grid-template-columns: 1fr; }
+            .method-cards { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+    <div class="nav-logo">The <span class="accent">Prism</span> Network</div>
+    <a href="#get-involved" class="nav-cta">Get Involved</a>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────── -->
+<section id="hero">
+    <div class="hero-canvas-wrap">
+        <canvas id="prism-canvas"></canvas>
+        <div class="hero-top-content">
+            <div class="hero-eyebrow">A cross-disciplinary research initiative</div>
+            <h1 class="hero-title">The <span class="accent">Prism</span><br>Network</h1>
+        </div>
+        <div class="hero-scroll">Scroll</div>
+    </div>
+    <div class="hero-below">
+        <p class="hero-tagline">One dataset. Fourteen disciplines. Unlimited questions.</p>
+        <p class="hero-sub">A first-of-its-kind collaborative initiative using a digital game - played by real humans - to illuminate some of the most fundamental questions in behavioural and evolutionary science.</p>
+        <a href="#get-involved" class="hero-cta">Get Involved →</a>
+    </div>
+</section>
+
+<!-- ── Big Idea ───────────────────────────────────────────────── -->
+<section id="big-idea">
+    <div class="container">
+        <div class="big-idea-header fade-in">
+            <div class="section-label">The Big Idea</div>
+            <h2 class="section-title">Science has always been limited by the data it can collect.</h2>
+        </div>
+        <div class="method-cards">
+            <div class="method-card fade-in">
+                <div class="method-card-icon">🌿</div>
+                <div class="method-card-title">Field Studies</div>
+                <div class="method-card-desc">Give us ecological realism but small samples.</div>
+            </div>
+            <div class="method-card fade-in fade-in-delay-1">
+                <div class="method-card-icon">🧪</div>
+                <div class="method-card-title">Lab Experiments</div>
+                <div class="method-card-desc">Give us control but strip away complexity.</div>
+            </div>
+            <div class="method-card fade-in fade-in-delay-2">
+                <div class="method-card-icon">📋</div>
+                <div class="method-card-title">Surveys</div>
+                <div class="method-card-desc">Give us scale but lose the moment-to-moment dynamics that actually drive behaviour.</div>
+            </div>
+        </div>
+        <div class="big-idea-body fade-in">
+            <p><strong>Digital games change this equation entirely.</strong></p>
+            <p>When a human plays a game designed to explore human behaviour, they are not just playing - they are making thousands of decisions under conditions of genuine uncertainty, resource constraint, social competition, and risk.</p>
+            <p>The Prism Network is built on a simple but powerful premise: <strong>What happens when you hold a large dataset recording individual decisions in full up to the light and let every discipline refract it differently?</strong></p>
+            <p>Our vision is that collecting data like these at scale would allow us to explore questions at the intersection of evolution, animal behaviour, human psychology, decision theory, computational science, and more. This is why we're inviting research teams from fourteen fields to join our initiative, each bringing their own tools, their own frameworks, and their own questions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── The Game ────────────────────────────────────────────────── -->
+<section id="game">
+    <div class="container">
+        <div class="game-header fade-in">
+            <div class="section-label">The Game</div>
+            <h2 class="section-title">Meet the game that became<br>a scientific instrument.</h2>
+        </div>
+        <div class="game-text fade-in">
+            <p><em>Inglorious Baskers</em> is a survival game developed by <a href="https://www.arludo.com"><strong>Arludo</strong></a> in which players take on the role of a lizard navigating a complex and unforgiving environment. The goal is simple: survive as long as you can. <a href="https://games.arludo.com/IngloriousBaskers/index.html"><strong>You can play the game here.</strong></a></p>
+        </div>
+        <div class="game-mechanics fade-in">
+            <div class="mechanic-card">
+                <div class="mechanic-icon">🦎</div>
+                <div class="mechanic-title">Foraging</div>
+                <div class="mechanic-desc">Search a dynamic landscape for food to maintain energy levels.</div>
+            </div>
+            <div class="mechanic-card">
+                <div class="mechanic-icon">☀️</div>
+                <div class="mechanic-title">Basking</div>
+                <div class="mechanic-desc">Seek out sunny spots to thermoregulate and restore vitality.</div>
+            </div>
+            <div class="mechanic-card">
+                <div class="mechanic-icon">🦅</div>
+                <div class="mechanic-title">Predator Evasion</div>
+                <div class="mechanic-desc">Detect and avoid hawks before they detect you.</div>
+            </div>
+            <div class="mechanic-card">
+                <div class="mechanic-icon">⚔️</div>
+                <div class="mechanic-title">Combat</div>
+                <div class="mechanic-desc">Fight rival lizards for territory, resources, and dominance.</div>
+            </div>
+            <div class="mechanic-card">
+                <div class="mechanic-icon">🦠</div>
+                <div class="mechanic-title">Infection</div>
+                <div class="mechanic-desc">Manage illness and the physiological costs it imposes over time.</div>
+            </div>
+            <div class="mechanic-card">
+                <div class="mechanic-icon">📊</div>
+                <div class="mechanic-title">Fully Recorded</div>
+                <div class="mechanic-desc">Every decision, every outcome is logged in full with zero missing data.</div>
+            </div>
+        </div>
+        <div class="game-text fade-in">
+            <p>But beneath the game lies something remarkable. Every session is a controlled behavioural experiment. Players face the same core trade-offs that real lizards (and real animals of all kinds) face in the wild: energy vs. risk, competition vs. avoidance, short-term gain vs. long-term survival.</p>
+            <p>The digital environment gives us something field biology rarely can - <strong>complete observational coverage of every decision, across hundreds of thousands of interactions, with no missing data.</strong></p>
+            <p>The game has now been played at scale. What it has generated is one of the most detailed repeated-measures behavioural datasets ever assembled.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── Dataset ─────────────────────────────────────────────────── -->
+<section id="dataset">
+    <div class="container">
+        <div class="dataset-header fade-in">
+            <div class="section-label">The Dataset</div>
+            <h2 class="section-title">The numbers speak for themselves.</h2>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-number">123,892</div>
+                <div class="stat-label">Play Sessions</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-1">
+                <div class="stat-number">13,407</div>
+                <div class="stat-label">Total Players</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-2">
+                <div class="stat-number">4,935</div>
+                <div class="stat-label">Players with Multiple Sessions</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">~23</div>
+                <div class="stat-label">Mean Playthroughs per Player</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-1">
+                <div class="stat-number">11</div>
+                <div class="stat-label">Behavioural Traits Measured</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-2">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Game Modes That Alter Player Risk</div>
+            </div>
+        </div>
+        <div class="dataset-note fade-in">
+            Eleven behavioural traits are tracked across repeated observations for each individual player - giving the dataset its most unusual property: <strong>true within-individual variance at unprecedented scale.</strong>
+            <br><br>
+            This isn't a snapshot. It's a longitudinal record of how individuals behave, vary, and respond across time and context. The analytical possibilities are vast and deliberately left open for the collaborators who join this initiative.
+        </div>
+    </div>
+</section>
+
+<!-- ── Opportunity ─────────────────────────────────────────────── -->
+<section id="opportunity">
+    <div class="container">
+        <div class="opp-header fade-in">
+            <div class="section-label">The Opportunity</div>
+            <h2 class="section-title">This is an invitation,<br>not a commission.</h2>
+            <p class="section-body">We are looking for researchers who see something in this dataset that they have never had access to before - and who want to ask the question only their field can ask.</p>
+        </div>
+        <div class="opp-cards">
+            <div class="opp-card fade-in">
+                <div class="opp-card-num">01</div>
+                <div class="opp-card-title">Unprecedented Sample Size</div>
+                <p>Most behavioural datasets struggle to reach the statistical power needed to detect subtle individual differences. This one does not have that problem.</p>
+            </div>
+            <div class="opp-card fade-in fade-in-delay-1">
+                <div class="opp-card-num">02</div>
+                <div class="opp-card-title">Repeated-Measures Structure</div>
+                <p>Eleven traits measured repeatedly per individual means you can separate within-individual variation from between-individual variation: the holy grail for personality research, life history theory, and cognitive modelling alike.</p>
+            </div>
+            <div class="opp-card fade-in">
+                <div class="opp-card-num">03</div>
+                <div class="opp-card-title">Full Data Transparency</div>
+                <p>Every collaborating team receives the same complete dataset. No gatekeeping, no hierarchies of access. Fully pre-registered, open science from the ground up.</p>
+            </div>
+            <div class="opp-card fade-in fade-in-delay-1">
+                <div class="opp-card-num">04</div>
+                <div class="opp-card-title">Cross-Disciplinary Co-Authorship</div>
+                <p>Your analysis sits alongside parallel analyses from thirteen other fields. The synthesis paper alone will be a landmark publication.  You'll have read everyone else's work before writing your reflection.</p>
+            </div>
+        </div>
+        <div class="opp-closing fade-in">
+            If you have spent your career developing tools, models, or theories that your field has never quite had the data to fully test, then <em>this may be the dataset you have been waiting for.</em>
+        </div>
+    </div>
+</section>
+
+<!-- ── Fields ──────────────────────────────────────────────────── -->
+<section id="fields">
+    <div class="container">
+        <div class="fields-header fade-in">
+            <div class="section-label">Fields of Inquiry</div>
+            <h2 class="section-title">Fourteen disciplines.<br>One shared source.</h2>
+            <p class="section-body">The Prism Network is looking to bring together researchers from across the behavioural and social sciences, united by a common dataset and a shared commitment to open, collaborative inquiry.</p>
+        </div>
+        <div class="fields-grid">
+            <div class="field-tile fade-in"><span class="field-num">01</span><span class="field-name">Animal Personality &amp; Behavioural Syndromes</span></div>
+            <div class="field-tile fade-in"><span class="field-num">02</span><span class="field-name">Foraging Theory &amp; State-Dependent Behaviour</span></div>
+            <div class="field-tile fade-in"><span class="field-num">03</span><span class="field-name">Contest Biology &amp; Fighting Strategies</span></div>
+            <div class="field-tile fade-in"><span class="field-num">04</span><span class="field-name">Life History Theory &amp; Multivariate Selection</span></div>
+            <div class="field-tile fade-in"><span class="field-num">05</span><span class="field-name">Thermal Biology &amp; Ectotherm Behavioural Ecology</span></div>
+            <div class="field-tile fade-in"><span class="field-num">06</span><span class="field-name">Ecological &amp; Evolutionary Game Theory</span></div>
+            <div class="field-tile fade-in"><span class="field-num">07</span><span class="field-name">Predation Risk Ecology &amp; Landscape of Fear</span></div>
+            <div class="field-tile fade-in"><span class="field-num">08</span><span class="field-name">Behavioural Economics &amp; Decision-Making under Risk</span></div>
+            <div class="field-tile fade-in"><span class="field-num">09</span><span class="field-name">Scarcity, Poverty &amp; Cognitive Bandwidth</span></div>
+            <div class="field-tile fade-in"><span class="field-num">10</span><span class="field-name">Computational Cognitive Science &amp; Reinforcement Learning</span></div>
+            <div class="field-tile fade-in"><span class="field-num">11</span><span class="field-name">Learning, Skill Acquisition &amp; Expertise</span></div>
+            <div class="field-tile fade-in"><span class="field-num">12</span><span class="field-name">Personality &amp; Individual Differences Psychology</span></div>
+            <div class="field-tile fade-in"><span class="field-num">13</span><span class="field-name">Game-Based Learning &amp; Learning Analytics</span></div>
+            <div class="field-tile fade-in"><span class="field-num">14</span><span class="field-name">Network Science &amp; Complex Systems Applied to Behaviour</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Team ────────────────────────────────────────────────────── -->
+<section id="team">
+    <div class="container">
+        <div class="team-header fade-in">
+            <div class="section-label">The Team</div>
+            <h2 class="section-title">Led by researchers who believe the biggest questions require the broadest coalitions.</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card fade-in">
+                <img class="team-avatar" src="images/mmk.webp" alt="Prof. Michael Kasumovic">
+                <div class="team-name">Prof. Michael Kasumovic</div>
+                <div class="team-role">Principal Investigator</div>
+                <div class="team-institution">UNSW Sydney · Founder &amp; Director, Arludo</div>
+                <p class="team-bio">Michael is an evolutionary biologist whose work sits at the intersection of behavioural ecology, game design, and citizen science. As the founder and director of Arludo, he has long championed digital environments as instruments for generating the kind of data traditional field studies cannot. He leads the Prism Network as Principal Investigator.</p>
+            </div>
+            <div class="team-card fade-in fade-in-delay-1">
+                <img class="team-avatar" src="images/sn.webp" alt="Prof. Shinichi Nakagawa">
+                <div class="team-name">Prof. Shinichi Nakagawa</div>
+                <div class="team-role">Co-Investigator</div>
+                <div class="team-institution">University of Alberta</div>
+                <p class="team-bio">Shinichi is one of the world's leading experts in meta-analysis, open science, and quantitative methods in ecology and evolution. His work on reproducibility, effect sizes, and within-individual variation has shaped how behavioural science approaches large datasets. He brings statistical architecture and cross-disciplinary rigour to the initiative.</p>
+            </div>
+            <div class="team-card fade-in fade-in-delay-2">
+                <img class="team-avatar" src="images/pp.webp" alt="Dr. Pietro Pollo">
+                <div class="team-name">Dr. Pietro Pollo</div>
+                <div class="team-role">Co-Investigator</div>
+                <div class="team-institution">UNSW Sydney</div>
+                <p class="team-bio">Pietro's research bridges behavioural ecology and cognitive science, with a focus on how individuals vary in their decision-making under uncertainty. His expertise in individual differences and repeated-measures design is central to how the Prism Network dataset is structured and analysed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FAQ ─────────────────────────────────────────────────────── -->
+<section id="faq">
+    <div class="container">
+        <div class="faq-header fade-in">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title">Common questions,<br>straight answers.</h2>
+        </div>
+        <div class="faq-grid">
+
+            <div class="faq-item fade-in">
+                <div class="faq-q">Will the core team be authors on every paper?</div>
+                <div class="faq-a">No. The dataset will be published separately, and each team's paper will reference it. This initiative is about advancing science. It is not an attempt to inflate anyone's publication record. Each paper belongs to the team that wrote it.</div>
+            </div>
+
+            <div class="faq-item fade-in fade-in-delay-1">
+                <div class="faq-q">How many people can be on a team?</div>
+                <div class="faq-a">We recommend a team of up to three: the lab supervisor, a postdoctoral researcher, and a PhD student. This keeps teams focused, ensures meaningful contributions at each level, and provides a diversity in thought and experience while also training future researchers.</div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q">Where will the papers be published?</div>
+                <div class="faq-a">We are still working out the details, but our current thinking is a coordinated special issue that brings all contributions together (e.g. Philosophical Transactions). This is part of what makes the Prism Network more than a standard multi-author project - the juxtaposition of fourteen different disciplinary perspectives on the same data will itself be the story.</div>
+            </div>
+
+            <div class="faq-item fade-in fade-in-delay-1">
+                <div class="faq-q">Can I collaborate with another team?</div>
+                <div class="faq-a"><strong>No, and this is intentional.</strong> Each team works independently. The Prism Network is not just a study of behaviour; it is also an examination of how science itself works. How do our training, experiences, and disciplinary perspectives shape what we see in the same data? Independent analyses are essential to answering that question. You will get the chance to read everyone else's work - but only after your own is submitted.</div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q">Can I use AI tools in my analysis?</div>
+                <div class="faq-a"><strong>Yes, and it is actively encouraged.</strong> Science is changing, and the Prism Network is an opportunity to explore how. By standardising the dataset across all teams, we can examine how AI is used, whether it improves outcomes, and whether it pulls findings toward a common mean. Does AI help? Does it narrow the diversity of approaches? These are open questions. Use it, document it, and reflect on it.</div>
+            </div>
+
+            <div class="faq-item fade-in fade-in-delay-1">
+                <div class="faq-q">How transparent does the process need to be?</div>
+                <div class="faq-a"><strong>Completely.</strong> Pre-register your analysis before you begin. Document every methodological decision. Share any chats you have had with your LLM model. Your paper will conclude with a reflective section: how you used AI, what surprised you, what the process revealed about how your field sees the world, and what it felt like to do science differently. This transparency is not a burden. It's the point.</div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q">What happens if multiple researchers from the same field want to join?</div>
+                <div class="faq-a"><strong>This would be ideal!</strong> Along with exploring these data from different disciplines, it would also allow us to explore how differences in perspectives and experience affect how we analyse data. With the advent of AI, it is imperitive for us to understand what humans add to the scientific process. Additionally, it allows us to explore how rival labs explore the same dataset - do we have internal biases that affect how we perform science? Are these biases amplified or reduced through the use of AI? These are important questions that only human-led science can answer.</div>
+            </div>
+            
+            <div class="faq-item fade-in fade-in-delay-1">
+                <div class="faq-q">Can I try the game?</div>
+                <div class="faq-a">Absolutely! <a href="https://games.arludo.com/IngloriousBaskers/index.html"><strong>Here is a link to the game</strong></a>. You can play this on your computer or on your mobile device (anything that has a browser). And don't worry, your playthrough will not add to the data set. So have some fun exploring the world of <i>Inglorious Baskers</i>!</div>
+            </div>
+
+            <div class="faq-item fade-in faq-wide fade-in">
+                <div class="faq-q">Why is Arludo - a company - doing this?</div>
+                <div class="faq-a">Arludo was founded by Prof. Michael Kasumovic 11 years ago with a specific mission: to create game-based experiments that help students learn to think like scientists, while simultaneously collecting anonymised behavioural data at scale for research purposes. The science and the education have always been inseparable. The data collected through Arludo's games (including <em>Inglorious Baskers</em>) is given away freely for research, because that was the point from the beginning. The Prism Network is the most ambitious expression of that mission to date.</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ── Get Involved ────────────────────────────────────────────── -->
+<section id="get-involved">
+    <div class="container">
+        <div class="cta-wrap fade-in">
+            <div class="section-label">Get Involved</div>
+            <h2 class="section-title">Your field. Your questions.<br>Our data.</h2>
+            <p class="cta-body">If the Prism Network sounds like the collaboration you've been looking for, we'd love to hear from you. We're actively recruiting researchers across all fourteen fields — whether you're a senior investigator looking to extend your theoretical work into new empirical territory, or an early-career researcher seeking a high-impact collaborative project.<br><br>Tell us who you are, what field you work in, and why you are interested in taking part and we can send you a summary of the data set so you can start thikning about the question you would want to ask with this dataset.</p>
+            <a href="mailto:m.kasumovic@unsw.edu.au?subject=The%20Prism%20Network" class="cta-button">Get in touch →</a>
+            <p class="cta-note">The Prism Network is an open science initiative. All collaborating teams will have equal access to the full dataset. All analyses must be pre-registered. We are committed to transparent, reproducible, and inclusive science.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────────────── -->
+<footer>
+    <div class="footer-brand">The <span class="accent">Prism</span> Network</div>
+    <div class="footer-text">© 2026 Arludo · UNSW Sydney &amp; University of Alberta</div>
+    <div class="footer-collab">A project by <a href="https://arludo.com" target="_blank" rel="noopener">Arludo</a></div>
+</footer>
+
+<script>
+/* ── Prism Canvas Animation ──────────────────────────────────── */
+(function () {
+    const canvas = document.getElementById('prism-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, t = 0;
+
+    function resize() {
+        W = canvas.width  = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const RAYS = [
+        { angle: -0.42, r: 249, g: 79,  b: 83,  a: 0.65, w: 3.0 },
+        { angle: -0.24, r: 249, g: 140, b: 79,  a: 0.55, w: 2.5 },
+        { angle: -0.08, r: 249, g: 207, b: 83,  a: 0.50, w: 2.5 },
+        { angle:  0.08, r: 117, g: 199, b: 145, a: 0.55, w: 2.5 },
+        { angle:  0.24, r: 117, g: 199, b: 185, a: 0.60, w: 3.0 },
+        { angle:  0.40, r: 91,  g: 163, b: 217, a: 0.55, w: 2.5 },
+        { angle:  0.56, r: 155, g: 127, b: 232, a: 0.50, w: 2.0 },
+    ];
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        /* background */
+        const bg = ctx.createRadialGradient(W*0.5, H*0.45, 0, W*0.5, H*0.45, W*0.75);
+        bg.addColorStop(0, '#14203a');
+        bg.addColorStop(1, '#090d18');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const cx = W * 0.44;
+        const cy = H * 0.50;
+        const ps = Math.min(W, H) * 0.11;
+
+        /* prism glow */
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, ps * 2.5);
+        glow.addColorStop(0, 'rgba(117,199,185,0.12)');
+        glow.addColorStop(1, 'rgba(117,199,185,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, ps * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* prism triangle */
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx,               cy - ps);
+        ctx.lineTo(cx + ps * 0.866,  cy + ps * 0.5);
+        ctx.lineTo(cx - ps * 0.866,  cy + ps * 0.5);
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(117,199,185,0.45)';
+        ctx.lineWidth   = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(117,199,185,0.04)';
+        ctx.fill();
+        ctx.restore();
+
+        /* incoming beam */
+        const bx  = cx - ps * 0.72;
+        const by  = cy - ps * 0.08;
+        const bLen = W * 0.26;
+        const inG  = ctx.createLinearGradient(bx - bLen, by, bx, by);
+        inG.addColorStop(0, 'rgba(255,255,255,0)');
+        inG.addColorStop(1, 'rgba(255,255,255,0.65)');
+        ctx.save();
+        ctx.strokeStyle = inG;
+        ctx.lineWidth   = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(bx - bLen, by);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.restore();
+
+        /* refracted rays */
+        const ox = cx + ps * 0.32;
+        const oy = cy;
+        const rLen = Math.max(W, H) * 0.65;
+
+        RAYS.forEach(function (ray, i) {
+            const pulse = Math.sin(t * 0.013 + i * 0.85) * 0.04;
+            const angle = ray.angle + pulse;
+            const ex = ox + Math.cos(angle) * rLen;
+            const ey = oy + Math.sin(angle) * rLen;
+            const alpha = ray.a + Math.sin(t * 0.018 + i * 1.1) * 0.08;
+
+            const g = ctx.createLinearGradient(ox, oy, ex, ey);
+            g.addColorStop(0,   'rgba('+ray.r+','+ray.g+','+ray.b+','+(alpha+0.2)+')');
+            g.addColorStop(0.35,'rgba('+ray.r+','+ray.g+','+ray.b+','+alpha+')');
+            g.addColorStop(1,   'rgba('+ray.r+','+ray.g+','+ray.b+',0)');
+
+            ctx.save();
+            ctx.strokeStyle = g;
+            ctx.lineWidth   = ray.w + Math.sin(t * 0.02 + i) * 0.4;
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+            ctx.restore();
+        });
+
+        /* exit point glow */
+        const eg = ctx.createRadialGradient(ox, oy, 0, ox, oy, 22);
+        eg.addColorStop(0, 'rgba(255,255,255,0.95)');
+        eg.addColorStop(0.25, 'rgba(255,255,255,0.3)');
+        eg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = eg;
+        ctx.beginPath();
+        ctx.arc(ox, oy, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* floating particles */
+        for (let i = 0; i < 35; i++) {
+            const px = (Math.sin(t * 0.0025 + i * 1.37) * 0.42 + 0.5) * W;
+            const py = (Math.cos(t * 0.0018 + i * 2.14) * 0.42 + 0.5) * H;
+            const pa = (Math.sin(t * 0.009 + i) * 0.5 + 0.5) * 0.22;
+            ctx.beginPath();
+            ctx.arc(px, py, 1.3, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(117,199,185,' + pa + ')';
+            ctx.fill();
+        }
+
+        t++;
+        requestAnimationFrame(draw);
+    }
+    draw();
+}());
+
+/* ── Scroll fade-in ──────────────────────────────────────────── */
+const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(function (el) {
+    observer.observe(el);
+});
+
+/* ── Nav scroll state ────────────────────────────────────────── */
+window.addEventListener('scroll', function () {
+    document.getElementById('site-nav').style.background =
+        window.scrollY > 60
+            ? 'rgba(9,13,24,0.97)'
+            : 'rgba(9,13,24,0.8)';
+});
+</script>
+</body>
+</html>
